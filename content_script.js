@@ -149,6 +149,7 @@
 
     const autoFill = createFloatingButton('Auto-Fill', 50);
     const getDictButton = createFloatingButton('Get Dictionary', 80);
+    const autoFillToggle = createFloatingButton('Auto-Fill Loop: OFF', 110);
 
     getDictButton.addEventListener('click', () => {
         getDict();
@@ -156,7 +157,8 @@
         console.log(completeDict);
     });
 
-    autoFill.addEventListener('click', () => {
+    // performAutoFill is reusable for single-run or loop-run
+    async function performAutoFill() {
         // Determine visibility of #multi and #typein
         const multiEl = document.getElementById('multi');
         const typeinEl = document.getElementById('typein');
@@ -205,9 +207,8 @@
                 setTextInInputField(answers[0], inputField, enterBtn, nextBtn);
             } else {
                 // try all translations sequentially until one advances the UI
-                tryTextAnswers(answers, inputField, enterBtn, nextBtn).then((succeeded) => {
-                    if (!succeeded) console.log('Tried all translations but none advanced the UI');
-                });
+                const succeeded = await tryTextAnswers(answers, inputField, enterBtn, nextBtn);
+                if (!succeeded) console.log('Tried all translations but none advanced the UI');
             }
         } else {
             // Neither multi nor typein visible — prefer clicking #nextq1, then fallback to #nextq2
@@ -230,6 +231,50 @@
                 console.log('No actionable UI elements found: #multi and #typein hidden and next buttons missing');
             }
         }
+    }
+
+    // single-click behavior
+    autoFill.addEventListener('click', () => {
+        performAutoFill().catch((e) => console.error('performAutoFill error', e));
+    });
+
+    // Auto-Fill Loop toggle implementation
+    let afLoopActive = false;
+    let afLoopTimer = null;
+
+    function startAutoFillLoop() {
+        if (afLoopActive) return;
+        afLoopActive = true;
+        autoFillToggle.innerText = 'Auto-Fill Loop: ON';
+
+        async function loop() {
+            if (!afLoopActive) return;
+            try {
+                await performAutoFill();
+            } catch (e) {
+                console.error('Auto-fill loop error', e);
+            }
+
+            if (!afLoopActive) return;
+            // fixed interval of 1000ms between attempts
+            afLoopTimer = setTimeout(loop, 1000);
+        }
+
+        loop();
+    }
+
+    function stopAutoFillLoop() {
+        afLoopActive = false;
+        if (afLoopTimer) {
+            clearTimeout(afLoopTimer);
+            afLoopTimer = null;
+        }
+        autoFillToggle.innerText = 'Auto-Fill Loop: OFF';
+    }
+
+    autoFillToggle.addEventListener('click', () => {
+        if (afLoopActive) stopAutoFillLoop();
+        else startAutoFillLoop();
     });
 
 })();

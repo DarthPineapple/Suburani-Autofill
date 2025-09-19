@@ -1,0 +1,39 @@
+(# macOS)
+.DS_Store
+
+(# Editor directories)
+.vscode/
+.idea/
+
+(# Node/NPM)
+node_modules/
+npm-debug.log*
+yarn-error.log
+
+(# Python)
+__pycache__/
+*.py[cod]
+
+(# Build artifacts)
+dist/
+build/
+
+(# Web extension artifacts and packages)
+web-ext-artifacts/
+*.xpi
+*.zip
+.amo-upload-uuid
+
+(# Archives and binaries)
+*.tar.gz
+*.tgz
+*.exe
+*.dll
+
+(# Logs)
+*.log
+
+(# Misc)
+.env
+.DS_Store?
+todo.txt

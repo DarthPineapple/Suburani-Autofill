@@ -3,9 +3,7 @@
   "name": "Suburani Detector",
   "version": "1.0.0",
   "description": "Detects visits to the Suburani activity page and coordinates with a content script.",
-  "background": {
-    "service_worker": "background.js"
-  },
+  
   "permissions": [
     "storage"
   ],
@@ -13,7 +11,12 @@
     "https://hands-up-education.org/suburani_full/activities/vt.html"
   ],
   "action": {
-    "default_title": "Google Visit Detector"
+    "default_title": "Suburani Detector"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "suburani_detector@example.com"
+    }
   }
   ,
   "content_scripts": [
