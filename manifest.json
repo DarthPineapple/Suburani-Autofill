@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Suburani Detector",
+  "version": "1.0.0",
+  "description": "Detects visits to the Suburani activity page and coordinates with a content script.",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://hands-up-education.org/suburani_full/activities/vt.html"
+  ],
+  "action": {
+    "default_title": "Google Visit Detector"
+  }
+  ,
+  "content_scripts": [
+    {
+      "matches": ["https://hands-up-education.org/suburani_full/activities/vt.html"],
+      "js": ["content_script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
